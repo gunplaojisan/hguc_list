@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HGUC / HG共通ナンバー カタログ管理 (No.001〜273)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #293548;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: 56px;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  h1 span.badge {
+    font-size: 0.72rem;
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  button {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  button:hover {
+    background: #334155;
+  }
+
+  button.primary {
+    background: var(--primary);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  button.primary:hover {
+    background: var(--primary-hover);
+  }
+
+  button.danger {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+
+  button.danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1280px;
+    margin: 14px auto;
+    padding: 0 12px;
+  }
+
+  /* Stats Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .stat-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  /* Filter Panel */
+  .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1 1 220px;
+    min-width: 0;
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+
+  .search-box:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    max-width: 100%;
+  }
+
+  .rarity-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .rarity-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    user-select: none;
+    transition: 0.15s;
+  }
+
+  .rarity-chip.active {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Zero-Horizontal-Scroll Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.85rem;
+  }
+
+  /* Column Width Distribution (Sums to 100%) */
+  col.col-no { width: 52px; }
+  col.col-name { width: auto; }
+  col.col-rarity { width: 112px; }
+  col.col-status { width: 126px; }
+  col.col-actions { width: 82px; }
+
+  th {
+    background: #162032;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    word-break: break-word;
+  }
+
+  th:hover {
+    color: var(--accent);
+  }
+
+  td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background: var(--surface-hover);
+  }
+
+  tr.owned-row td {
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .no-col {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.82rem;
+  }
+
+  .name-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .series-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    line-height: 1.25;
+  }
+
+  .note-sub {
+    margin-top: 3px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  /* Rarity Badges */
+  .r-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .r-0 { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; border: 1px solid #64748b; }
+  .r-1 { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid #0ea5e9; }
+  .r-2 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+  .r-3 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+  .r-4 { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid #f97316; }
+  .r-5 { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid #ef4444; }
+
+  /* Status & Action Buttons */
+  .status-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .toggle-btn {
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+
+  .toggle-btn.owned.active {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: var(--success);
+    color: #6ee7b7;
+    font-weight: 700;
+  }
+
+  .toggle-btn.wish.active {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: var(--warning);
+    color: #fcd34d;
+    font-weight: 700;
+  }
+
+  .action-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    padding: 4px 7px;
+    font-size: 0.74rem;
+    border-radius: 5px;
+  }
+
+  .legend {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Public Disclaimer Banner & Footer */
+  .disclaimer-banner {
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .disclaimer-icon {
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .app-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Responsive Compact Adjustments for Mobile (375px - 640px) */
+  @media (max-width: 640px) {
+    header {
+      padding: 10px 10px;
+    }
+    h1 {
+      font-size: 0.95rem;
+    }
+    .toolbar button {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+    .container {
+      padding: 0 6px;
+      margin: 10px auto;
+    }
+    .disclaimer-banner {
+      padding: 7px 9px;
+      margin-bottom: 10px;
+      font-size: 0.7rem;
+      gap: 6px;
+    }
+    .app-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      font-size: 0.68rem;
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .stat-card {
+      padding: 8px 10px;
+    }
+    .stat-value {
+      font-size: 1.05rem;
+    }
+    .filter-panel {
+      padding: 9px;
+      gap: 8px;
+    }
+    .filter-row select {
+      flex: 1 1 45%;
+      font-size: 0.74rem;
+      padding: 6px;
+    }
+
+    /* Compact Table Columns so ALL 5 columns fit in 375px without horizontal scroll */
+    col.col-no { width: 34px; }
+    col.col-name { width: auto; }
+    col.col-rarity { width: 66px; }
+    col.col-status { width: 58px; }
+    col.col-actions { width: 46px; }
+
+    th {
+      padding: 6px 3px;
+      font-size: 0.66rem;
+    }
+    td {
+      padding: 6px 3px;
+      font-size: 0.72rem;
+    }
+    .no-col {
+      font-size: 0.68rem;
+      text-align: center;
+    }
+    .name-header {
+      font-size: 0.73rem;
+      gap: 3px;
+    }
+    .series-tag {
+      font-size: 0.6rem;
+      padding: 0 4px;
+    }
+    .note-sub {
+      font-size: 0.64rem;
+      margin-top: 2px;
+    }
+    .r-badge {
+      font-size: 0.62rem;
+      padding: 2px 3px;
+      display: block;
+      width: 100%;
+    }
+    .status-btns {
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toggle-btn {
+      width: 100%;
+      padding: 3px 2px;
+      font-size: 0.63rem;
+    }
+    .action-btns {
+      flex-direction: column;
+      gap: 3px;
+    }
+    .icon-btn {
+      width: 100%;
+      padding: 3px 2px;
+      font-size: 0.66rem;
+    }
+  }
+
+  /* Modal & Dialog */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 14px;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 460px;
+    padding: 18px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal h2 {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .modal p.dialog-msg {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+    line-height: 1.55;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+
+  .form-row-checks {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  .form-row-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .form-row-checks input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--accent);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    left: 18px;
+    max-width: 360px;
+    margin-left: auto;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    z-index: 300;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #fileInput {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>HGUC / HG共通ナンバー カタログ管理 <span class="badge">No.001〜273</span></h1>
+    <div class="toolbar">
+      <button type="button" class="primary" onclick="openModal()">＋ 新規追加</button>
+      <button type="button" onclick="exportJSON()">JSON出力</button>
+      <button type="button" onclick="exportCSV()">CSV出力</button>
+      <button type="button" onclick="document.getElementById('fileInput').click()">JSON読込</button>
+      <button type="button" class="danger" onclick="requestResetData()">初期リセット</button>
+      <input type="file" id="fileInput" accept=".json" onchange="importJSON(event)">
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Public Release Notice Banner -->
+  <div class="disclaimer-banner" role="note">
+    <span class="disclaimer-icon" aria-hidden="true">ⓘ</span>
+    <span>※掲載データの初期値（ナンバー・商品名・発売日・再販目安など）は作成者の調査・整理によるメモ的なものであり、バンダイスピリッツ公式の情報とは異なる場合があります。必要に応じて各行の「編集」からご自身で修正してご利用ください。（非公式ファンメイドツール）</span>
+  </div>
+
+  <!-- Stats Summary Bar -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">総キット数</div>
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-sub">表示: <span id="statFiltered">0</span> 件</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">所持数 (✔)</div>
+      <div class="stat-value" style="color: var(--success);" id="statOwned">0</div>
+      <div class="stat-sub">確保済みキット</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">欲しい数 (★)</div>
+      <div class="stat-value" style="color: var(--warning);" id="statWish">0</div>
+      <div class="stat-sub">探索リスト</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">コンプリート率</div>
+      <div class="stat-value" style="color: var(--accent);" id="statRate">0%</div>
+      <div class="stat-sub">高レア所持: <span id="statHighRarity">0</span></div>
+    </div>
+  </div>
+
+  <!-- Filter Panel -->
+  <div class="filter-panel">
+    <div class="filter-row">
+      <input type="text" id="searchInput" class="search-box" placeholder="No.・製品名・シリーズ・備考で検索..." oninput="renderTable()">
+      <select id="statusFilter" onchange="renderTable()">
+        <option value="all">ステータス：すべて</option>
+        <option value="owned">所持済み (✔)</option>
+        <option value="wish">欲しいリスト (★)</option>
+        <option value="unowned">未所持のみ</option>
+      </select>
+      <select id="sortSelect" onchange="renderTable()">
+        <option value="no-asc">並び順：No. 昇順</option>
+        <option value="no-desc">並び順：No. 降順</option>
+        <option value="rarity-desc">並び順：レア度 高い順</option>
+        <option value="rarity-asc">並び順：レア度 低い順</option>
+      </select>
+    </div>
+    <div class="rarity-filters" id="rarityFilters">
+      <span style="font-size:0.75rem; color:var(--text-muted); margin-right:2px;">レア度:</span>
+      <span class="rarity-chip active" data-r="all" onclick="toggleRarityFilter('all')">すべて</span>
+      <span class="rarity-chip" data-r="0" onclick="toggleRarityFilter(0)">0: 定番</span>
+      <span class="rarity-chip" data-r="1" onclick="toggleRarityFilter(1)">1: 3ヶ月</span>
+      <span class="rarity-chip" data-r="2" onclick="toggleRarityFilter(2)">2: 半年</span>
+      <span class="rarity-chip" data-r="3" onclick="toggleRarityFilter(3)">3: 年1回</span>
+      <span class="rarity-chip" data-r="4" onclick="toggleRarityFilter(4)">4: 数年に1回</span>
+      <span class="rarity-chip" data-r="5" onclick="toggleRarityFilter(5)">5: 数十年に1回</span>
+    </div>
+  </div>
+
+  <!-- Zero Horizontal Scroll Table -->
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col class="col-no">
+        <col class="col-name">
+        <col class="col-rarity">
+        <col class="col-status">
+        <col class="col-actions">
+      </colgroup>
+      <thead>
+        <tr>
+          <th onclick="setSort('no')">No.↕</th>
+          <th>製品名 / シリーズ・備考</th>
+          <th onclick="setSort('rarity')">レア度↕</th>
+          <th>コレクション</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><strong>【レア度目安】</strong></span>
+    <span>★0：常時店頭</span>
+    <span>★1：3ヶ月に1度</span>
+    <span>★2：6ヶ月に1度</span>
+    <span>★3：1年に1度</span>
+    <span>★4：数年に1度</span>
+    <span>★5：数十年に1度（ほぼ絶版・特殊仕様）</span>
+  </div>
+
+  <footer class="app-footer">
+    本ツールは個人の趣味により作成された非公式のコレクション管理メモツールです。各商品名・シリーズ名は各権利者に帰属します。初期データの正確性は保証いたしかねますので、あらかじめご了承ください。
+  </footer>
+</div>
+
+<!-- Edit / Add Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2 id="modalTitle">キット情報の編集</h2>
+    <input type="hidden" id="editIndex">
+    <div class="form-group">
+      <label>ナンバー (No.)</label>
+      <input type="text" id="fieldNo" placeholder="例: 274">
+    </div>
+    <div class="form-group">
+      <label>シリーズ冠</label>
+      <select id="fieldSeries">
+        <option value="HGUC">HGUC</option>
+        <option value="HGCE">HGCE</option>
+        <option value="HGAC">HGAC</option>
+        <option value="HGFC">HGFC</option>
+        <option value="HGAW">HGAW</option>
+        <option value="HGCC">HGCC</option>
+        <option value="HG">HG（共通枠）</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>製品名</label>
+      <input type="text" id="fieldName" placeholder="例: HGUC ハンマ・ハンマ">
+    </div>
+    <div class="form-group">
+      <label>レア度 (0〜5)</label>
+      <select id="fieldRarity">
+        <option value="0">★0 - 常時店頭レベル（超定番）</option>
+        <option value="1">★1 - 3ヶ月に1度程度（準定番）</option>
+        <option value="2">★2 - 6ヶ月に1度程度（定期再販）</option>
+        <option value="3">★3 - 1年に1度程度（年1ペース）</option>
+        <option value="4">★4 - 数年に1度（希少・旧版・大型）</option>
+        <option value="5">★5 - 数十年に1度（ほぼ絶版・限定仕様）</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>備考・メモ</label>
+      <textarea id="fieldNote" rows="2" placeholder="再販時期、購入予定、積みプラ状況など"></textarea>
+    </div>
+    <div class="form-group">
+      <label>コレクション状態</label>
+      <div class="form-row-checks">
+        <label><input type="checkbox" id="fieldOwned"> ✔ 所持済み</label>
+        <label><input type="checkbox" id="fieldWish"> ★ 欲しいリスト</label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" onclick="closeModal()">キャンセル</button>
+      <button type="button" class="primary" onclick="saveItem()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Dialog Modal (replaces alert/confirm) -->
+<div class="modal-backdrop" id="dialogBackdrop">
+  <div class="modal">
+    <h2 id="dialogTitle">確認</h2>
+    <p class="dialog-msg" id="dialogMessage"></p>
+    <div class="modal-actions">
+      <button type="button" id="dialogCancelBtn" onclick="closeDialog()">キャンセル</button>
+      <button type="button" id="dialogConfirmBtn" class="primary">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+const RARITY_LABELS = {
+  0: "★0 常時店頭",
+  1: "★1 3ヶ月ペース",
+  2: "★2 半年ペース",
+  3: "★3 年1ペース",
+  4: "★4 数年に1度",
+  5: "★5 数十年に1度"
+};
+
+const INITIAL_DATA = [
+  {no:"001",series:"HGUC",name:"ガンキャノン",rarity:4,note:"No.190でREVIVE化後は超希少"},
+  {no:"002",series:"HGUC",name:"ギャン",rarity:4,note:"No.197でREVIVE化後は超希少"},
+  {no:"003",series:"HGUC",name:"ザクIII改",rarity:3,note:"1〜2年に1回程度"},
+  {no:"004",series:"HGUC",name:"キュベレイ",rarity:4,note:"No.195でREVIVE化後は超希少"},
+  {no:"005",series:"HGUC",name:"百式",rarity:4,note:"No.200でREVIVE化後は超希少"},
+  {no:"006",series:"HGUC",name:"ズゴック",rarity:1,note:"定番の水陸両用機"},
+  {no:"007",series:"HGUC",name:"ガンタンク",rarity:1,note:"V作戦定番"},
+  {no:"008",series:"HGUC",name:"ゴッグ",rarity:2,note:"年2回前後"},
+  {no:"009",series:"HGUC",name:"グフ",rarity:4,note:"No.196でREVIVE化後は超希少"},
+  {no:"010",series:"HGUC",name:"リック・ディアス（黒）",rarity:3,note:"赤より再販少なめ"},
+  {no:"011",series:"HGUC",name:"キュベレイMk-II",rarity:4,note:"プルツー機カラー・プレバン移行もあり希少"},
+  {no:"012",series:"HGUC",name:"ハイザック",rarity:3,note:"年1回前後"},
+  {no:"013",series:"HGUC",name:"ガンダムGP01 ゼフィランサス",rarity:2,note:"0083定番"},
+  {no:"014",series:"HGUC",name:"ザクIII",rarity:3,note:"1〜2年に1回程度"},
+  {no:"015",series:"HGUC",name:"バウ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"016",series:"HGUC",name:"ゲルググマリーネ",rarity:3,note:"年1回前後"},
+  {no:"017",series:"HGUC",name:"ドムトローペン",rarity:3,note:"年1回前後"},
+  {no:"018",series:"HGUC",name:"ガンダムGP01Fb フルバーニアン",rarity:2,note:"0083定番"},
+  {no:"019",series:"HGUC",name:"シャア専用ズゴック",rarity:1,note:"定番"},
+  {no:"020",series:"HGUC",name:"ジム",rarity:1,note:"安価で再販多い"},
+  {no:"021",series:"HGUC",name:"ガンダム",rarity:4,note:"No.191でREVIVE化後は超希少"},
+  {no:"022",series:"HGUC",name:"ジオング",rarity:2,note:"ラストシューティング定番"},
+  {no:"023",series:"HGUC",name:"Sガンダム",rarity:3,note:"年1回前後"},
+  {no:"024",series:"HGUC",name:"ゼク・アイン",rarity:3,note:"1〜2年に1回程度"},
+  {no:"025",series:"HGUC",name:"ガンダムGP03S ステイメン",rarity:2,note:"年2回前後"},
+  {no:"026",series:"HGUC",name:"ゲルググマリーネ シーマカスタム",rarity:3,note:"年1回前後"},
+  {no:"027",series:"HGUC",name:"ドムトローペン サンドブラウン",rarity:3,note:"1〜2年に1回程度"},
+  {no:"028",series:"HGUC",name:"ガンダムGP03 デンドロビウム",rarity:4,note:"超大型のため数年に1回"},
+  {no:"029",series:"HGUC",name:"Ex-Sガンダム",rarity:3,note:"1〜2年に1回程度"},
+  {no:"030",series:"HGUC",name:"ガンダムMk-II（ティターンズ）",rarity:4,note:"No.194でREVIVE化後は超希少"},
+  {no:"031",series:"HGUC",name:"バウ（量産型）",rarity:4,note:"数年に1回レベル"},
+  {no:"032",series:"HGUC",name:"シャア専用ザクII",rarity:4,note:"No.234発売後は超希少"},
+  {no:"033",series:"HGUC",name:"リック・ディアス（クワトロ機）",rarity:3,note:"年1回前後"},
+  {no:"034",series:"HGUC",name:"ザクII FS型（ガルマ専用機）",rarity:4,note:"数年に1回レベル"},
+  {no:"035",series:"HGUC",name:"スーパーガンダム",rarity:3,note:"年1回前後"},
+  {no:"036",series:"HGUC",name:"ジ・O",rarity:3,note:"大型・人気機体で即完売しやすい"},
+  {no:"037",series:"HGUC",name:"ハイゴッグ",rarity:2,note:"0080人気機体"},
+  {no:"038",series:"HGUC",name:"ジム寒冷地仕様",rarity:2,note:"年2回前後"},
+  {no:"039",series:"HGUC",name:"ズゴックE",rarity:2,note:"年2回前後"},
+  {no:"040",series:"HGUC",name:"ザクII",rarity:4,note:"No.241発売後は超希少"},
+  {no:"041",series:"HGUC",name:"ゼータガンダム",rarity:4,note:"No.203発売後は超希少"},
+  {no:"042",series:"HGUC",name:"ギャプラン",rarity:3,note:"年1回前後"},
+  {no:"043",series:"HGUC",name:"リック・ドムII",rarity:3,note:"年1回前後"},
+  {no:"044",series:"HGUC",name:"ガンキャノン量産型",rarity:2,note:"年2回前後"},
+  {no:"045",series:"HGUC",name:"ゲルググJ",rarity:2,note:"年2回前後"},
+  {no:"046",series:"HGUC",name:"ジム・コマンド",rarity:2,note:"年2回前後"},
+  {no:"047",series:"HGUC",name:"ガンダムNT-1 アレックス",rarity:2,note:"年2回前後"},
+  {no:"048",series:"HGUC",name:"百式＋メガ・バズーカ・ランチャー",rarity:3,note:"1〜2年に1回程度"},
+  {no:"049",series:"HGUC",name:"サイコガンダム",rarity:3,note:"大型キットのため年1前後"},
+  {no:"050",series:"HGUC",name:"Gアーマー",rarity:3,note:"1〜2年に1回程度"},
+  {no:"051",series:"HGUC",name:"ジム・コマンド（宇宙仕様）",rarity:3,note:"年1回前後"},
+  {no:"052",series:"HGUC",name:"マラサイ",rarity:3,note:"年1回前後"},
+  {no:"053",series:"HGUC",name:"ガンダムMk-II＋フライングアーマー",rarity:4,note:"No.193発売後は希少"},
+  {no:"054",series:"HGUC",name:"アッシマー",rarity:3,note:"1〜2年に1回程度"},
+  {no:"055",series:"HGUC",name:"ハイザック（連邦軍カラー）",rarity:4,note:"数年に1回レベル"},
+  {no:"056",series:"HGUC",name:"ガンダムTR-1［ヘイズル改］",rarity:3,note:"AOZ人気で即完売しやすい"},
+  {no:"057",series:"HGUC",name:"ガンダムTR-1［アドバンスド・ヘイズル］",rarity:3,note:"1〜2年に1回程度"},
+  {no:"058",series:"HGUC",name:"ガブスレイ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"059",series:"HGUC",name:"ドム／リック・ドム",rarity:2,note:"定番人気機体"},
+  {no:"060",series:"HGUC",name:"パラス・アテネ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"061",series:"HGUC",name:"メタス",rarity:3,note:"1〜2年に1回程度"},
+  {no:"062",series:"HGUC",name:"ガザC（ハマーン専用機）",rarity:4,note:"数年に1回レベル"},
+  {no:"063",series:"HGUC",name:"ガザC（一般機）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"064",series:"HGUC",name:"ザクI",rarity:3,note:"年1回前後"},
+  {no:"065",series:"HGUC",name:"ヅダ",rarity:3,note:"年1回前後"},
+  {no:"066",series:"HGUC",name:"ガンダムGP02A（サイサリス）",rarity:2,note:"年2回前後"},
+  {no:"067",series:"HGUC",name:"パワード・ジム",rarity:3,note:"年1回前後"},
+  {no:"068",series:"HGUC",name:"ザクI（黒い三連星仕様）",rarity:3,note:"年1回前後"},
+  {no:"069",series:"HGUC",name:"ガンダムTR-1［ヘイズル2号機］",rarity:3,note:"1〜2年に1回程度"},
+  {no:"070",series:"HGUC",name:"シャア専用ゲルググ",rarity:2,note:"定番"},
+  {no:"071",series:"HGUC",name:"ザクI・スナイパータイプ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"072",series:"HGUC",name:"ジム・ストライカー",rarity:3,note:"1〜2年に1回程度"},
+  {no:"073",series:"HGUC",name:"ギャプランTR-5［フライルー］",rarity:3,note:"1〜2年に1回程度"},
+  {no:"074",series:"HGUC",name:"ジム・クゥエル",rarity:3,note:"年1回前後"},
+  {no:"075",series:"HGUC",name:"ガンダムGP02A（MLRS仕様）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"076",series:"HGUC",name:"ゲルググ／ゲルググキャノン",rarity:2,note:"年2回前後"},
+  {no:"077",series:"HGUC",name:"ブルーディスティニー2号機",rarity:4,note:"No.208発売後は超希少"},
+  {no:"078",series:"HGUC",name:"アッガイ",rarity:1,note:"水陸両用定番"},
+  {no:"079",series:"HGUC",name:"陸戦型ガンダム",rarity:4,note:"No.210発売後は超希少"},
+  {no:"080",series:"HGUC",name:"ブルーディスティニー1号機",rarity:4,note:"No.207発売後は超希少"},
+  {no:"081",series:"HGUC",name:"ゾック",rarity:3,note:"大型水陸両用・年1前後"},
+  {no:"082",series:"HGUC",name:"ブルーディスティニー3号機",rarity:4,note:"No.209発売後は超希少"},
+  {no:"083",series:"HGUC",name:"ヤクト・ドーガ（ギュネイ機）",rarity:3,note:"年1回前後"},
+  {no:"084",series:"HGUC",name:"ヤクト・ドーガ（クェス機）",rarity:3,note:"年1回前後"},
+  {no:"085",series:"HGUC",name:"リ・ガズィ",rarity:3,note:"年1回前後"},
+  {no:"086",series:"HGUC",name:"νガンダム",rarity:1,note:"逆シャア定番"},
+  {no:"087",series:"HGUC",name:"ザクII改",rarity:2,note:"年2回前後"},
+  {no:"088",series:"HGUC",name:"サザビー",rarity:1,note:"逆シャア定番"},
+  {no:"089",series:"HGUC",name:"ケンプファー",rarity:2,note:"0080人気定番"},
+  {no:"090",series:"HGUC",name:"リック・ドムII（ライトグリーン）",rarity:4,note:"数年に1回レベル"},
+  {no:"091",series:"HGUC",name:"ギラ・ドーガ",rarity:2,note:"年2回前後"},
+  {no:"092",series:"HGUC",name:"ギラ・ドーガ（レズン専用機）",rarity:3,note:"年1回前後"},
+  {no:"093",series:"HGUC",name:"νガンダム HWS装備型",rarity:3,note:"年1回前後"},
+  {no:"094",series:"HGUC",name:"シュツルム・ディアス",rarity:4,note:"数年に1回レベル"},
+  {no:"095",series:"HGUC",name:"Hi-νガンダム",rarity:2,note:"人気機体"},
+  {no:"096",series:"HGUC",name:"アイザック",rarity:3,note:"1〜2年に1回程度"},
+  {no:"097",series:"HGUC",name:"ジェガン",rarity:2,note:"年2回前後"},
+  {no:"098",series:"HGUC",name:"フルアーマーガンダム7号機",rarity:3,note:"1〜2年に1回程度"},
+  {no:"099",series:"HGUC",name:"クシャトリヤ",rarity:2,note:"UC大型人気機体"},
+  {no:"100",series:"HGUC",name:"ユニコーンガンダム（デストロイモード）",rarity:1,note:"UC主役機定番"},
+  {no:"101",series:"HGUC",name:"ユニコーンガンダム（ユニコーンモード）",rarity:1,note:"UC主役機定番"},
+  {no:"102",series:"HGUC",name:"ギラ・ズール",rarity:3,note:"年1回前後"},
+  {no:"103",series:"HGUC",name:"リゼル",rarity:3,note:"年1回前後"},
+  {no:"104",series:"HGUC",name:"スタークジェガン",rarity:2,note:"年2回前後"},
+  {no:"105",series:"HGUC",name:"ザクII F2型（ジオン軍仕様）",rarity:2,note:"名キットで人気"},
+  {no:"106",series:"HGUC",name:"ロト ツインセット",rarity:3,note:"1〜2年に1回程度"},
+  {no:"107",series:"HGUC",name:"ザクII F2型（連邦軍仕様）",rarity:3,note:"年1回前後"},
+  {no:"108",series:"HGUC",name:"リゼル（隊長機）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"109",series:"HGAW",name:"HGAW ガンダムX",rarity:2,note:"HGAW第1弾・年2回前後（2010年4月）"},
+  {no:"110",series:"HGFC",name:"HGFC ゴッドガンダム",rarity:2,note:"Gガン主役機定番（2010年5月）"},
+  {no:"111",series:"HGUC",name:"ZZガンダム",rarity:2,note:"ZZ主役機・年2回前後（2010年6月）"},
+  {no:"112",series:"HGUC",name:"ギラ・ズール（アンジェロ・ザウパー専用機）",rarity:3,note:"1〜2年に1回程度（2010年7月）"},
+  {no:"113",series:"HGUC",name:"ジム改",rarity:3,note:"年1回前後（2010年8月）"},
+  {no:"114",series:"HGUC",name:"ボール ツインセット",rarity:3,note:"年1回前後（2010年9月）"},
+  {no:"115",series:"HGUC",name:"デルタプラス",rarity:3,note:"年1回前後（2010年11月）"},
+  {no:"116",series:"HGUC",name:"シナンジュ",rarity:1,note:"UCライバル機定番（2010年10月）"},
+  {no:"117",series:"HGUC",name:"グフカスタム",rarity:2,note:"08小隊人気定番（2011年2月）"},
+  {no:"118",series:"HGAW",name:"HGAW ガンダムXディバイダー",rarity:3,note:"1〜2年に1回程度（2010年12月）"},
+  {no:"119",series:"HGFC",name:"HGFC ノーベルガンダム",rarity:3,note:"1〜2年に1回程度（2011年1月）"},
+  {no:"120",series:"HGUC",name:"ジム・カスタム",rarity:3,note:"年1回前後（2011年1月）"},
+  {no:"121",series:"HG",name:"エクストリームガンダム",rarity:4,note:"2011年2月発売・数年に1回レベル"},
+  {no:"122",series:"HGUC",name:"ギラ・ズール（親衛隊仕様）",rarity:3,note:"2011年2月発売・1〜2年に1回程度"},
+  {no:"123",series:"HGUC",name:"ジェガン（エコーズ仕様）",rarity:3,note:"年1回前後（2011年4月）"},
+  {no:"124",series:"HGUC",name:"ドライセン（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度（2011年5月）"},
+  {no:"125",series:"HGUC",name:"ジム・キャノンII",rarity:4,note:"2011年6月発売・数年に1回レベル"},
+  {no:"126",series:"HGUC",name:"ジムIII",rarity:3,note:"年1回前後（2011年7月）"},
+  {no:"127",series:"HGFC",name:"HGFC シャイニングガンダム",rarity:2,note:"Gガン前期主役機（2011年8月）"},
+  {no:"128",series:"HGFC",name:"HGFC マスターガンダム＆風雲再起",rarity:2,note:"Gガン定番（2011年8月）"},
+  {no:"129",series:"HGFC",name:"HGFC ノーベルガンダム（バーサーカーモード）",rarity:4,note:"2011年9月発売・数年に1回レベル"},
+  {no:"130",series:"HGUC",name:"ジェスタ",rarity:2,note:"年2回前後（2011年9月）"},
+  {no:"131",series:"HGUC",name:"ジムII",rarity:3,note:"年1回前後（2011年10月）"},
+  {no:"132",series:"HGUC",name:"ゼー・ズール",rarity:3,note:"2011年11月発売・1〜2年に1回程度"},
+  {no:"133",series:"HGUC",name:"ドラッツェ",rarity:4,note:"数年に1回レベル（2011年11月）"},
+  {no:"134",series:"HGUC",name:"ユニコーンガンダム2号機 バンシィ（デストロイモード）",rarity:2,note:"年2回前後（2012年1月）"},
+  {no:"135",series:"HGUC",name:"ユニコーンガンダム2号機 バンシィ（ユニコーンモード）",rarity:2,note:"年2回前後（2012年1月）"},
+  {no:"136",series:"HGUC",name:"デルタガンダム",rarity:3,note:"メッキ仕様・1〜2年に1回程度（2012年3月）"},
+  {no:"137",series:"HGUC",name:"ザクI・スナイパータイプ（ヨンム・カークス機）",rarity:4,note:"数年に1回レベル（2012年3月）"},
+  {no:"138",series:"HGUC",name:"マラサイ（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"139",series:"HGUC",name:"ジュアッグ（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"140",series:"HGUC",name:"ネモ（ユニコーンVer.）",rarity:3,note:"緑色のUC版ネモ・1〜2年に1回程度"},
+  {no:"141",series:"HGUC",name:"アンクシャ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"142",series:"HGUC",name:"リゼルC型（ディフェンサーbユニット／ゼネラル・レビル配備機）",rarity:4,note:"数年に1回レベル"},
+  {no:"143",series:"HGUC",name:"ザク・マリナー",rarity:4,note:"数年に1回レベル（2012年7月発売）"},
+  {no:"144",series:"HGUC",name:"ベースジャバー（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度（2012年7月発売）"},
+  {no:"145",series:"HGUC",name:"ハンブラビ",rarity:3,note:"年1回前後"},
+  {no:"146",series:"HGUC",name:"ジム・スナイパーII",rarity:2,note:"0080人気定番"},
+  {no:"147",series:"HGUC",name:"バイアラン・カスタム",rarity:3,note:"1〜2年に1回程度"},
+  {no:"148",series:"HGUC",name:"ガンダムデルタカイ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"149",series:"HGUC",name:"ローゼン・ズール",rarity:3,note:"1〜2年に1回程度"},
+  {no:"150",series:"HGUC",name:"ネモ",rarity:3,note:"年1回前後"},
+  {no:"151",series:"HGUC",name:"MS-06R-1A 黒い三連星ザクII",rarity:2,note:"MSV人気機体"},
+  {no:"152",series:"HGUC",name:"ジェスタ・キャノン",rarity:3,note:"年1回前後"},
+  {no:"153",series:"HGUC",name:"ユニコーンガンダム2号機 バンシィ・ノルン（ユニコーンモード）",rarity:2,note:"年2回前後"},
+  {no:"154",series:"HGUC",name:"MS-06R-1A シン・マツナガ専用ザクII",rarity:3,note:"年1回前後（2013年3月）"},
+  {no:"155",series:"HGUC",name:"ガンダムEz8",rarity:2,note:"08小隊定番（2013年4月）"},
+  {no:"156",series:"HGUC",name:"フルアーマー・ユニコーンガンダム（ユニコーンモード）",rarity:2,note:"年2回前後（2013年5月）"},
+  {no:"157",series:"HGUC",name:"メッサーラ",rarity:3,note:"1〜2年に1回程度（2013年6月）"},
+  {no:"158",series:"HGUC",name:"89式ベース・ジャバー",rarity:4,note:"数年に1回レベル（2013年7月）"},
+  {no:"159",series:"HGUC",name:"ガーベラ・テトラ",rarity:3,note:"年1回前後"},
+  {no:"160",series:"HGUC",name:"ドーベン・ウルフ（ユニコーンVer.）",rarity:4,note:"数年に1回レベル"},
+  {no:"161",series:"HGUC",name:"ゾゴック（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"162",series:"HGAC",name:"HGAC ウイングガンダム",rarity:1,note:"W主役機定番（2013年9月）"},
+  {no:"163",series:"HGAW",name:"HGAW ガンダムダブルエックス",rarity:2,note:"年2回前後（2013年10月）"},
+  {no:"164",series:"HGUC",name:"ネモ（デザートカラーVer.）",rarity:4,note:"数年に1回レベル（2013年11月）"},
+  {no:"165",series:"HGUC",name:"ヴィクトリーガンダム",rarity:2,note:"Vガン主役機定番（2013年11月）"},
+  {no:"166",series:"HGUC",name:"MS-06R-2 ジョニー・ライデン専用ザクII",rarity:3,note:"年1回前後（2013年12月）"},
+  {no:"167",series:"HGUC",name:"ガンダムF91",rarity:2,note:"F91主役機定番（2013年12月）"},
+  {no:"168",series:"HGUC",name:"ガンダムF91（ハリソン・マディン専用機）",rarity:4,note:"数年に1回レベル（2013年12月）"},
+  {no:"169",series:"HGUC",name:"V2ガンダム",rarity:2,note:"Vガン定番（2014年1月）"},
+  {no:"170",series:"HGUC",name:"シルヴァ・バレト",rarity:4,note:"数年に1回レベル（2014年2月）"},
+  {no:"171",series:"HGCE",name:"HGCE エールストライクガンダム",rarity:0,note:"SEED超定番（2014年2月）"},
+  {no:"172",series:"HGUC",name:"ドライセン",rarity:4,note:"ZZ版・数年に1回レベル（2014年2月）"},
+  {no:"173",series:"HGUC",name:"ドーベン・ウルフ",rarity:4,note:"ZZ版・再販極めて少なく高騰しがち（2014年2月）"},
+  {no:"174",series:"HGAC",name:"HGAC ウイングガンダムゼロ",rarity:1,note:"W定番（2014年3月）"},
+  {no:"175",series:"HGUC",name:"ユニコーンガンダム2号機 バンシィ・ノルン（デストロイモード）",rarity:2,note:"UC定番（2014年3月）"},
+  {no:"176",series:"HGCE",name:"HGCE ストライクルージュ",rarity:2,note:"年2回前後（2014年3月）"},
+  {no:"177",series:"HGCC",name:"HGCC ターンエーガンダム",rarity:2,note:"∀主役機定番（2014年4月）"},
+  {no:"178",series:"HGUC",name:"フルアーマー・ユニコーンガンダム（デストロイモード）",rarity:2,note:"UC定番・通常サイコフレーム緑版（2014年5月）"},
+  {no:"179",series:"HGUC",name:"クシャトリヤ・リペアード",rarity:4,note:"数年に1回レベル（2014年5月）"},
+  {no:"180",series:"HGUC",name:"ズサ（ユニコーンVer.）",rarity:4,note:"数年に1回レベル（2014年6月）"},
+  {no:"181",series:"HGUC",name:"ネオ・ジオング",rarity:4,note:"超大型・数年に1回のみ（2014年6月）"},
+  {no:"182",series:"HGUC",name:"ゼータプラス（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度（2014年7月）"},
+  {no:"183",series:"HGUC",name:"シュツルム・ガルス",rarity:4,note:"数年に1回レベル（2014年7月）"},
+  {no:"184",series:"HGAW",name:"HGAW ガンダムエアマスター",rarity:4,note:"数年に1回レベル（2014年7月）"},
+  {no:"185",series:"HGUC",name:"ローゼン・ズール（episode 7 Ver.）",rarity:4,note:"数年に1回レベル（2014年8月）"},
+  {no:"186",series:"HGUC",name:"ZII",rarity:3,note:"1〜2年に1回程度（2014年9月）"},
+  {no:"187",series:"HGUC",name:"クロスボーン・ガンダムX1",rarity:2,note:"年2回前後（2014年11月）"},
+  {no:"188",series:"HGUC",name:"Vダッシュガンダム",rarity:3,note:"1〜2年に1回程度（2015年3月）"},
+  {no:"189",series:"HGUC",name:"V2アサルトバスターガンダム",rarity:2,note:"年2回前後（2015年5月）"},
+  {no:"190",series:"HGUC",name:"ガンキャノン（REVIVE）",rarity:1,note:"定番"},
+  {no:"191",series:"HGUC",name:"ガンダム（REVIVE）",rarity:0,note:"店頭常設レベル"},
+  {no:"192",series:"HGCE",name:"HGCE フリーダムガンダム",rarity:0,note:"SEED超定番"},
+  {no:"193",series:"HGUC",name:"ガンダムMk-II（エゥーゴ・REVIVE）",rarity:1,note:"定番"},
+  {no:"194",series:"HGUC",name:"ガンダムMk-II（ティターンズ・REVIVE）",rarity:1,note:"定番"},
+  {no:"195",series:"HGUC",name:"キュベレイ（REVIVE）",rarity:1,note:"定番"},
+  {no:"196",series:"HGUC",name:"グフ（REVIVE）",rarity:1,note:"定番"},
+  {no:"197",series:"HGUC",name:"ギャン（REVIVE）",rarity:2,note:"年2回前後"},
+  {no:"198",series:"HGCE",name:"HGCE フォースインパルスガンダム",rarity:1,note:"SEED DESTINY定番"},
+  {no:"199",series:"HGUC",name:"フルアーマー・ユニコーンガンダム（デストロイモード／レッドカラーVer.）",rarity:3,note:"1〜2年に1回程度・レッドカラー版"},
+  {no:"200",series:"HGUC",name:"百式（REVIVE）",rarity:1,note:"定番"},
+  {no:"201",series:"HGCE",name:"HGCE ストライクフリーダムガンダム",rarity:0,note:"SEED DESTINY超定番"},
+  {no:"202",series:"HGUC",name:"陸戦型ジム",rarity:2,note:"年2回前後"},
+  {no:"203",series:"HGUC",name:"ゼータガンダム（GUNPLA EVOLUTION PROJECT版）",rarity:1,note:"通称GEP版・Z主役機定番"},
+  {no:"204",series:"HGUC",name:"バーザム",rarity:2,note:"人気機体で年2回前後"},
+  {no:"205",series:"HGUC",name:"ガンダムAN-01 トリスタン",rarity:3,note:"1〜2年に1回程度"},
+  {no:"206",series:"HGUC",name:"イフリート・シュナイド",rarity:3,note:"1〜2年に1回程度"},
+  {no:"207",series:"HGUC",name:"ブルーディスティニー1号機“EXAM”",rarity:2,note:"年2回前後"},
+  {no:"208",series:"HGUC",name:"ブルーディスティニー2号機“EXAM”",rarity:3,note:"年1回前後"},
+  {no:"209",series:"HGUC",name:"ブルーディスティニー3号機“EXAM”",rarity:3,note:"年1回前後"},
+  {no:"210",series:"HGUC",name:"陸戦型ガンダム（リニューアル版）",rarity:1,note:"08小隊定番"},
+  {no:"211",series:"HGAC",name:"HGAC リーオー",rarity:1,note:"量産機人気で再販多め"},
+  {no:"212",series:"HGUC",name:"ガルバルディβ",rarity:3,note:"年1回前後"},
+  {no:"213",series:"HGUC",name:"ユニコーンガンダム3号機 フェネクス（デストロイモード）（ナラティブVer.）",rarity:2,note:"年2回前後"},
+  {no:"214",series:"HGUC",name:"バイアラン",rarity:3,note:"1〜2年に1回程度"},
+  {no:"215",series:"HGUC",name:"ムーンガンダム",rarity:2,note:"傑作キットで人気高い"},
+  {no:"216",series:"HGUC",name:"ユニコーンガンダム3号機 フェネクス（デストロイモード）（ナラティブVer.）［ゴールドコーティング］",rarity:3,note:"メッキ仕様・年1前後"},
+  {no:"217",series:"HGUC",name:"シナンジュ・スタイン（ナラティブVer.）",rarity:2,note:"年2回前後"},
+  {no:"218",series:"HGUC",name:"ナラティブガンダム A装備",rarity:3,note:"大型・年1前後"},
+  {no:"219",series:"HGUC",name:"ディジェ",rarity:2,note:"年2回前後"},
+  {no:"220",series:"HGUC",name:"R・ジャジャ",rarity:3,note:"1〜2年に1回程度"},
+  {no:"221",series:"HGUC",name:"グスタフ・カール（ユニコーンVer.）",rarity:3,note:"1〜2年に1回程度"},
+  {no:"222",series:"HGUC",name:"ナラティブガンダム C装備",rarity:2,note:"NT主役機定番"},
+  {no:"223",series:"HGAC",name:"HGAC マグアナック",rarity:3,note:"年1回前後"},
+  {no:"224",series:"HGCE",name:"HGCE デスティニーガンダム",rarity:0,note:"SEED DESTINY超定番"},
+  {no:"225",series:"HGUC",name:"シルヴァ・バレト・サプレッサー",rarity:3,note:"年1回前後"},
+  {no:"226",series:"HGCE",name:"HGCE デスティニーガンダム（ハイネ専用機）",rarity:4,note:"数年に1回レベル"},
+  {no:"227",series:"HGUC",name:"ユニコーンガンダム3号機 フェネクス（ユニコーンモード）（ナラティブVer.）［ゴールドコーティング］",rarity:4,note:"メッキ仕様・数年に1回"},
+  {no:"228",series:"HGAC",name:"HGAC ガンダムサンドロック",rarity:2,note:"通常再販あり・半年ペース"},
+  {no:"229",series:"HGUC",name:"ペーネロペー",rarity:2,note:"閃光のハサウェイ定番"},
+  {no:"230",series:"HGFC",name:"HGFC デスアーミー",rarity:3,note:"年1回前後"},
+  {no:"231",series:"HGCE",name:"HGCE インフィニットジャスティスガンダム",rarity:1,note:"SEED DESTINY定番"},
+  {no:"232",series:"HGCE",name:"HGCE ウィンダム",rarity:2,note:"量産機定番"},
+  {no:"233",series:"HGUC",name:"メッサーF01型",rarity:2,note:"閃光のハサウェイ定番"},
+  {no:"234",series:"HGUC",name:"シャア専用ザクII（リメイク版）",rarity:0,note:"店頭常設レベル"},
+  {no:"235",series:"HGUC",name:"バウンド・ドック",rarity:3,note:"大型キット・年1前後"},
+  {no:"236",series:"HGAC",name:"HGAC ガンダムヘビーアームズ",rarity:2,note:"W定番"},
+  {no:"237",series:"HGCE",name:"HGCE ダガーL",rarity:2,note:"量産機定番"},
+  {no:"238",series:"HGUC",name:"Ξ（クスィー）ガンダム",rarity:2,note:"閃光のハサウェイ定番"},
+  {no:"239",series:"HGAC",name:"HGAC ガンダムデスサイズ",rarity:2,note:"W定番"},
+  {no:"240",series:"HGUC",name:"ナイチンゲール",rarity:3,note:"大型キット・年1前後"},
+  {no:"241",series:"HGUC",name:"ザクII（2021年リメイク版）",rarity:0,note:"店頭常設レベル"},
+  {no:"242",series:"HGAC",name:"HGAC シェンロンガンダム",rarity:2,note:"W定番"},
+  {no:"243",series:"HGCE",name:"HGCE ライジングフリーダムガンダム",rarity:0,note:"SEED FREEDOM定番"},
+  {no:"244",series:"HGCE",name:"HGCE イモータルジャスティスガンダム",rarity:1,note:"SEED FREEDOM定番"},
+  {no:"245",series:"HGCE",name:"HGCE ブラックナイトスコードシヴァ",rarity:2,note:"SEED FREEDOM"},
+  {no:"246",series:"HGCE",name:"HGCE デストロイガンダム",rarity:3,note:"超大型キット・年1前後"},
+  {no:"247",series:"HGCE",name:"HGCE ブラックナイトスコードルドラ（グリフィン機）",rarity:2,note:"SEED FREEDOM"},
+  {no:"248",series:"HGCE",name:"HGCE ゲルググメナース（ルナマリア機）",rarity:2,note:"SEED FREEDOM"},
+  {no:"249",series:"HGCE",name:"HGCE ギャンシュトローム（アグネス機）",rarity:2,note:"SEED FREEDOM"},
+  {no:"250",series:"HGCE",name:"HGCE マイティーストライクフリーダムガンダム",rarity:0,note:"SEED FREEDOM超定番"},
+  {no:"251",series:"HGCE",name:"HGCE インフィニットジャスティスガンダム弐式",rarity:1,note:"SEED FREEDOM定番（2024年6月）"},
+  {no:"252",series:"HGCE",name:"HGCE デュエルブリッツガンダム",rarity:2,note:"SEED FREEDOM（2024年7月発売）"},
+  {no:"253",series:"HGCE",name:"HGCE ライトニングバスターガンダム",rarity:2,note:"SEED FREEDOM（2024年9月発売）"},
+  {no:"254",series:"HG",name:"HG ザクII F型 ソラリ機（復讐のレクイエム）",rarity:2,note:"共通ナンバーNo.254収録（2024年10月）"},
+  {no:"255",series:"HG",name:"HG ガンダムEX（復讐のレクイエム）",rarity:2,note:"共通ナンバーNo.255収録（2024年10月）"},
+  {no:"256",series:"HGCE",name:"HGCE ムラサメ改",rarity:2,note:"公式No.256（SEED FREEDOM量産機）"},
+  {no:"257",series:"HGCE",name:"HGCE ブラックナイトスコードカルラ",rarity:2,note:"公式No.257（SEED FREEDOM）"},
+  {no:"258",series:"HGCE",name:"HGCE デスティニーガンダムSpecII＆ゼウスシルエット",rarity:3,note:"公式No.258・大型セットで即完売しやすい"},
+  {no:"259",series:"HGUC",name:"HGUC ボリノーク・サマーン",rarity:2,note:"公式No.259・Zガンダム／シロッコ設計機"},
+  {no:"260",series:"HGCE",name:"HGCE ズゴック（SEED FREEDOM Ver.）",rarity:1,note:"公式No.260（2025年2月発売）"},
+  {no:"261",series:"HGUC",name:"HGUC サイコ・ガンダムMk-II",rarity:3,note:"公式No.261・超大型可変キット（2025年3月発売）"},
+  {no:"262",series:"HGUC",name:"HGUC ガルスJ",rarity:2,note:"公式No.262・ZZ待望のHG化（2025年8月発売）"},
+  {no:"263",series:"HGCE",name:"HGCE レジェンドガンダム",rarity:1,note:"SEED DESTINY定番枠（2026年1月）"},
+  {no:"264",series:"HGUC",name:"HGUC グスタフ・カール00型",rarity:2,note:"閃光のハサウェイ枠（2026年2月）"},
+  {no:"265",series:"HGUC",name:"HGUC アリュゼウス",rarity:3,note:"超大型・4形態変形枠（2026年4月）"},
+  {no:"266",series:"HGUC",name:"HGUC Ξガンダム（機動戦士ガンダム 閃光のハサウェイ キルケーの魔女）",rarity:2,note:"新規武装・破損パーツ付属枠（2026年4月）"},
+  {no:"267",series:"HGUC",name:"HGUC メッサーM01型（ガウマン機）",rarity:2,note:"閃光のハサウェイ・要確認／予定枠"},
+  {no:"268",series:"HGAC",name:"HGAC ガンダムサンドロック改 EW",rarity:2,note:"エンドレスワルツ・要確認／予定枠"},
+  {no:"269",series:"HGCE",name:"HGCE グフイグナイテッド（ハイネ専用機）",rarity:2,note:"SEED DESTINY・要確認／予定枠"},
+  {no:"270",series:"HGAW",name:"HGAW ガンダムレオパルド",rarity:2,note:"ガンダムX・要確認／予定枠"},
+  {no:"271",series:"HGAW",name:"HGAW ガンダムヴァサーゴ",rarity:2,note:"ガンダムX・要確認／予定枠"},
+  {no:"272",series:"HGAW",name:"HGAW ガンダムアシュタロン",rarity:2,note:"ガンダムX・要確認／予定枠"},
+  {no:"273",series:"HGCE",name:"HGCE ムラサメ改（初期生産型）",rarity:2,note:"FREEDOM ZERO・要確認／予定枠"}
+];
+const STORAGE_KEY = 'hguc_catalog_v11';
+const LEGACY_KEYS = [
+  'hguc_catalog_v10',
+  'hguc_catalog_v9',
+  'hguc_catalog_v8',
+  'hguc_catalog_v7',
+  'hguc_catalog_v6',
+  'hguc_catalog_v5',
+  'hguc_catalog_v4',
+  'hguc_catalog_v3',
+  'hguc_catalog_v2',
+  'hguc_catalog_app_v2',
+  'hguc_catalog_v1'
+];
+
+let catalog = [];
+let selectedRarities = new Set(['all']);
+let toastTimer = null;
+
+function inferSeries(name, explicitSeries) {
+  if (explicitSeries) return explicitSeries;
+  const trimmed = String(name || '').trim();
+  const prefixes = ['HGCE', 'HGAC', 'HGFC', 'HGAW', 'HGCC', 'HGUC', 'HG'];
+  for (const p of prefixes) {
+    if (trimmed.startsWith(p + ' ') || trimmed === p) return p;
+  }
+  return 'HGUC';
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2600);
+}
+
+function openDialog({ title, message, confirmText = 'OK', confirmDanger = false, showCancel = true, onConfirm = null }) {
+  document.getElementById('dialogTitle').textContent = title;
+  document.getElementById('dialogMessage').textContent = message;
+  const cancelBtn = document.getElementById('dialogCancelBtn');
+  const confirmBtn = document.getElementById('dialogConfirmBtn');
+  cancelBtn.style.display = showCancel ? 'inline-flex' : 'none';
+  confirmBtn.textContent = confirmText;
+  confirmBtn.className = confirmDanger ? 'danger' : 'primary';
+  confirmBtn.onclick = () => {
+    closeDialog();
+    if (typeof onConfirm === 'function') onConfirm();
+  };
+  document.getElementById('dialogBackdrop').classList.add('show');
+}
+
+function closeDialog() {
+  document.getElementById('dialogBackdrop').classList.remove('show');
+}
+
+function loadData() {
+  // Migrate owned/wish flags & any custom user-added kits from v1..v9 into INITIAL_DATA
+  const flagsMap = new Map();
+  const standardNos = new Set(INITIAL_DATA.map(i => String(i.no).padStart(3, '0')));
+  const customItems = [];
+  let migratedCount = 0;
+
+  for (const key of LEGACY_KEYS) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const list = JSON.parse(raw);
+      if (!Array.isArray(list)) continue;
+      list.forEach(item => {
+        const rawNo = String(item.no || '').trim();
+        if (!rawNo) return;
+        const padded = /^\d+$/.test(rawNo) ? rawNo.padStart(3, '0') : rawNo;
+        const isOwned = Boolean(item.owned || item.status === 'owned');
+        const isWish = !isOwned && Boolean(item.wish || item.status === 'wish');
+        if (standardNos.has(padded)) {
+          if ((isOwned || isWish) && !flagsMap.has(padded)) {
+            flagsMap.set(padded, { owned: isOwned, wish: isWish });
+          }
+        } else if (!customItems.some(c => c.no === padded)) {
+          customItems.push({
+            no: padded,
+            series: inferSeries(item.name, item.series),
+            name: String(item.name || ''),
+            rarity: Number(item.rarity) || 2,
+            note: String(item.note || ''),
+            owned: isOwned,
+            wish: isWish
+          });
+        }
+      });
+      if (flagsMap.size > 0 || customItems.length > 0) break;
+    } catch (e) {}
+  }
+
+  catalog = INITIAL_DATA.map(item => {
+    const padded = String(item.no).padStart(3, '0');
+    const inherited = flagsMap.get(padded);
+    if (inherited) migratedCount++;
+    return {
+      ...item,
+      owned: inherited ? inherited.owned : false,
+      wish: inherited ? inherited.wish : false
+    };
+  });
+
+  if (customItems.length > 0) {
+    catalog.push(...customItems);
+  }
+
+  saveData();
+  if (migratedCount > 0 || customItems.length > 0) {
+    const totalMigrated = migratedCount + customItems.length;
+    setTimeout(() => showToast(`旧データから ${totalMigrated} 件の所持/欲しい・追加データを引き継ぎました`), 300);
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(catalog));
+  } catch (e) {
+    showToast('データの保存に失敗しました');
+  }
+  updateStats();
+}
+
+function updateStats() {
+  const total = catalog.length;
+  const owned = catalog.filter(i => i.owned).length;
+  const wish = catalog.filter(i => i.wish).length;
+  const highRarity = catalog.filter(i => i.owned && Number(i.rarity) >= 4).length;
+  const rate = total > 0 ? Math.round((owned / total) * 100) : 0;
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statOwned').textContent = owned;
+  document.getElementById('statWish').textContent = wish;
+  document.getElementById('statRate').textContent = rate + '%';
+  document.getElementById('statHighRarity').textContent = highRarity;
+}
+
+function toggleRarityFilter(val) {
+  if (val === 'all') {
+    selectedRarities.clear();
+    selectedRarities.add('all');
+  } else {
+    selectedRarities.delete('all');
+    if (selectedRarities.has(val)) {
+      selectedRarities.delete(val);
+      if (selectedRarities.size === 0) selectedRarities.add('all');
+    } else {
+      selectedRarities.add(val);
+    }
+  }
+  document.querySelectorAll('.rarity-chip').forEach(chip => {
+    const r = chip.dataset.r === 'all' ? 'all' : Number(chip.dataset.r);
+    chip.classList.toggle('active', selectedRarities.has(r));
+  });
+  renderTable();
+}
+
+function setSort(key) {
+  const sel = document.getElementById('sortSelect');
+  if (key === 'no') {
+    sel.value = sel.value === 'no-asc' ? 'no-desc' : 'no-asc';
+  } else if (key === 'rarity') {
+    sel.value = sel.value === 'rarity-desc' ? 'rarity-asc' : 'rarity-desc';
+  }
+  renderTable();
+}
+
+function renderTable() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const statusFilter = document.getElementById('statusFilter').value;
+  const sortMode = document.getElementById('sortSelect').value;
+
+  let filtered = catalog.map((item, idx) => ({ ...item, _idx: idx })).filter(item => {
+    if (!selectedRarities.has('all') && !selectedRarities.has(Number(item.rarity))) return false;
+    if (statusFilter === 'owned' && !item.owned) return false;
+    if (statusFilter === 'unowned' && item.owned) return false;
+    if (statusFilter === 'wish' && !item.wish) return false;
+    if (query) {
+      const target = `${item.no} ${item.series} ${item.name} ${item.note}`.toLowerCase();
+      if (!target.includes(query)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    const noA = parseInt(a.no, 10) || 0;
+    const noB = parseInt(b.no, 10) || 0;
+    if (sortMode === 'no-asc') return noA - noB;
+    if (sortMode === 'no-desc') return noB - noA;
+    if (sortMode === 'rarity-desc') return Number(b.rarity) - Number(a.rarity) || noA - noB;
+    if (sortMode === 'rarity-asc') return Number(a.rarity) - Number(b.rarity) || noA - noB;
+    return 0;
+  });
+
+  document.getElementById('statFiltered').textContent = filtered.length;
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = filtered.map(item => `
+    <tr class="${item.owned ? 'owned-row' : ''}">
+      <td class="no-col">${escapeHtml(item.no)}</td>
+      <td>
+        <div class="name-header">
+          <span class="series-tag">${escapeHtml(item.series)}</span>
+          <span>${escapeHtml(item.name)}</span>
+        </div>
+        ${item.note ? `<div class="note-sub">${escapeHtml(item.note)}</div>` : ''}
+      </td>
+      <td><span class="r-badge r-${item.rarity}">${RARITY_LABELS[item.rarity] || item.rarity}</span></td>
+      <td>
+        <div class="status-btns">
+          <button type="button" class="toggle-btn owned ${item.owned ? 'active' : ''}" onclick="toggleStatus(${item._idx}, 'owned')">✔ 所持</button>
+          <button type="button" class="toggle-btn wish ${item.wish ? 'active' : ''}" onclick="toggleStatus(${item._idx}, 'wish')">★ 欲しい</button>
+        </div>
+      </td>
+      <td>
+        <div class="action-btns">
+          <button type="button" class="icon-btn" onclick="openModal(${item._idx})" title="編集">編集</button>
+          <button type="button" class="icon-btn danger" onclick="requestDeleteItem(${item._idx})" title="削除">削除</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function toggleStatus(idx, key) {
+  catalog[idx][key] = !catalog[idx][key];
+  saveData();
+  renderTable();
+}
+
+function openModal(idx = null) {
+  const modal = document.getElementById('modalBackdrop');
+  document.getElementById('editIndex').value = idx !== null ? idx : '';
+  if (idx !== null) {
+    const item = catalog[idx];
+    document.getElementById('modalTitle').textContent = `No.${item.no} の編集`;
+    document.getElementById('fieldNo').value = item.no;
+    document.getElementById('fieldSeries').value = item.series || 'HGUC';
+    document.getElementById('fieldName').value = item.name;
+    document.getElementById('fieldRarity').value = item.rarity;
+    document.getElementById('fieldNote').value = item.note;
+    document.getElementById('fieldOwned').checked = Boolean(item.owned);
+    document.getElementById('fieldWish').checked = Boolean(item.wish);
+  } else {
+    document.getElementById('modalTitle').textContent = '新規キット追加';
+    const maxNo = catalog.reduce((max, cur) => Math.max(max, parseInt(cur.no, 10) || 0), 273);
+    document.getElementById('fieldNo').value = String(maxNo + 1).padStart(3, '0');
+    document.getElementById('fieldSeries').value = 'HGUC';
+    document.getElementById('fieldName').value = '';
+    document.getElementById('fieldRarity').value = '2';
+    document.getElementById('fieldNote').value = '';
+    document.getElementById('fieldOwned').checked = false;
+    document.getElementById('fieldWish').checked = false;
+  }
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('show');
+}
+
+function saveItem() {
+  const idxVal = document.getElementById('editIndex').value;
+  const rawNo = document.getElementById('fieldNo').value.trim();
+  const no = /^\d+$/.test(rawNo) ? rawNo.padStart(3, '0') : rawNo;
+  const series = document.getElementById('fieldSeries').value;
+  const name = document.getElementById('fieldName').value.trim();
+  const rarity = Number(document.getElementById('fieldRarity').value);
+  const note = document.getElementById('fieldNote').value.trim();
+  const owned = document.getElementById('fieldOwned').checked;
+  const wish = document.getElementById('fieldWish').checked;
+
+  if (!no || !name) {
+    openDialog({
+      title: '入力エラー',
+      message: 'ナンバーと製品名は必須です。',
+      showCancel: false
+    });
+    return;
+  }
+
+  if (idxVal !== '') {
+    const idx = Number(idxVal);
+    catalog[idx] = { ...catalog[idx], no, series, name, rarity, note, owned, wish };
+    showToast(`No.${no} を更新しました`);
+  } else {
+    catalog.push({ no, series, name, rarity, note, owned, wish });
+    showToast(`No.${no} を追加しました`);
+  }
+  saveData();
+  renderTable();
+  closeModal();
+}
+
+function requestDeleteItem(idx) {
+  const item = catalog[idx];
+  openDialog({
+    title: 'キットの削除',
+    message: `No.${item.no}「${item.name}」をリストから削除しますか？`,
+    confirmText: '削除する',
+    confirmDanger: true,
+    onConfirm: () => {
+      catalog.splice(idx, 1);
+      saveData();
+      renderTable();
+      showToast(`No.${item.no} を削除しました`);
+    }
+  });
+}
+
+function requestResetData() {
+  openDialog({
+    title: '初期データに戻す',
+    message: 'すべての編集内容とチェック状態を初期化し、No.001〜273の初期データに戻しますか？',
+    confirmText: '初期化する',
+    confirmDanger: true,
+    onConfirm: () => {
+      catalog = INITIAL_DATA.map(item => ({ ...item, owned: false, wish: false }));
+      saveData();
+      renderTable();
+      showToast('No.001〜273の初期データに戻しました');
+    }
+  });
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
+  downloadBlob(blob, 'hguc_catalog_backup.json');
+  showToast('JSONファイルを出力しました');
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (Array.isArray(imported)) {
+        catalog = imported.map(item => ({
+          no: String(item.no || ''),
+          series: inferSeries(item.name, item.series),
+          name: String(item.name || ''),
+          rarity: Number(item.rarity) || 0,
+          note: String(item.note || ''),
+          owned: Boolean(item.owned),
+          wish: Boolean(item.wish)
+        }));
+        saveData();
+        renderTable();
+        showToast(`${catalog.length}件のデータを読み込みました`);
+      } else {
+        openDialog({ title: '読込エラー', message: '無効なJSON形式です。', showCancel: false });
+      }
+    } catch (err) {
+      openDialog({ title: '読込エラー', message: 'ファイルの読み込みに失敗しました。', showCancel: false });
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function exportCSV() {
+  const header = ['No.', 'シリーズ', '製品名', 'レア度', '備考', '所持', '欲しい'];
+  const rows = catalog.map(i => [
+    `"${String(i.no).replace(/"/g, '""')}"`,
+    `"${String(i.series).replace(/"/g, '""')}"`,
+    `"${String(i.name).replace(/"/g, '""')}"`,
+    i.rarity,
+    `"${String(i.note).replace(/"/g, '""')}"`,
+    i.owned ? '済' : '',
+    i.wish ? '★' : ''
+  ].join(','));
+  const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+  const blob = new Blob([bom, [header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+  downloadBlob(blob, 'hguc_catalog.csv');
+  showToast('CSVファイルを出力しました');
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+loadData();
+updateStats();
+renderTable();
+</script>
+</body>
+</html>
